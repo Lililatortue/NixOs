@@ -54,89 +54,50 @@
             };
       };
 
-      flake.modules.neovim.java = {pkgs, ...}: 
-      {
-            extraPackages = [
-                  pkgs.openjdk21
-                  pkgs.jdt-language-server
-            ]; 
-            specs.java = {
-                  data = [
-                        pkgs.vimPlugins.nvim-lspconfig
-                  ];
-                  config =''
-                        vim.lsp.config('jdtls', {
-                              cmd = { 
-                                    'jdtls',
-                                    '-data', vim.fn.stdpath('cache') .. '/jdtls/' .. vim.fn.fnamemodify(vim.fn.getcwd(), ':t')
-                              },
-                              root_markers = { 'build.gradle', '.git' },
+    flake.modules.neovim.go = {pkgs, ...}:
+    {
+        extraPackages = [
+            pkgs.go
+            pkgs.gopls
+        ];
+        specs.go = {
+            data = [
+                pkgs.vimPlugins.nvim-lspconfig
+            ];
+            config = ''vim.lsp.enable("gopls")'';
+        };
+    };
 
-                              on_init = function(client)
-                                    client.server_capabilities.semanticTokensProvider = nil
-                              end,
-                        })
-                        vim.lsp.enable('jdtls') 
-                  '';
-           };
-      };
-
-      flake.modules.neovim.arduino = {pkgs, ...}:
-      {
-            extraPackages = [
-                  pkgs.arduino-language-server # The LSP wrapper
-                  pkgs.arduino-cli             # Needed to parse sketch metadata
-                  pkgs.llvmPackages.clang-unwrapped # Needed by the language server to index C++
-                  pkgs.gcc                     # Toolchain compiler
-            ]; 
-            specs.arduino = {
-                  data = [
-                        pkgs.vimPlugins.nvim-lspconfig
-                  ];
-                  config = ''
-                        vim.lsp.config("arduino_language_server", {
-                              cmd = {
-                                    "arduino-language-server",
-                                    "-cli-config", vim.fn.expand("$HOME/.local/share/arduino15/arduino-cli.yaml"),
-                                    "-cli", "arduino-cli",
-                                    "-clangd", "clangd"
-                              }
-                        })
-                        vim.lsp.enable("arduino_language_server")
-                        
-                  '';
-            };
-      };
-      # server stack
-      flake.modules.neovim.nix = {pkgs, ...}:
-      {
-            extraPackages = [
-                  pkgs.nixd
-                  pkgs.alejandra
-            ]; 
-            specs.nixd = {
-                  data = [
-                        pkgs.vimPlugins.nvim-lspconfig
-                  ];
-                  config = ''
-                  vim.lsp.config("nixd", {
-                        cmd = { "nixd" },
-                        settings = {
-                              nixd = {
-                                    nixpkgs = {
-                                          expr = "import <nixpkgs> { }",
-                                    },
-                                    formatting = {
-                                          command = { "alejandra" },
-                                    },
-                                    
-                              },
-                        },
-                  })
-                  vim.lsp.enable("nixd")
-                  '';
-            };
-      };
+    # server stack
+    flake.modules.neovim.nix = {pkgs, ...}:
+    {
+          extraPackages = [
+                pkgs.nixd
+                pkgs.alejandra
+          ]; 
+          specs.nixd = {
+                data = [
+                      pkgs.vimPlugins.nvim-lspconfig
+                ];
+                config = ''
+                vim.lsp.config("nixd", {
+                      cmd = { "nixd" },
+                      settings = {
+                            nixd = {
+                                  nixpkgs = {
+                                        expr = "import <nixpkgs> { }",
+                                  },
+                                  formatting = {
+                                        command = { "alejandra" },
+                                  },
+                                  
+                            },
+                      },
+                })
+                vim.lsp.enable("nixd")
+                '';
+          };
+    };
 
 
       flake.modules.neovim.allServers = {
@@ -144,9 +105,8 @@
                   self.modules.neovim.lua
                   self.modules.neovim.ts
                   self.modules.neovim.rust
-                  self.modules.neovim.java
-                  self.modules.neovim.arduino
                   self.modules.neovim.python
+                  self.modules.neovim.go
                   self.modules.neovim.nix
             ];
       };

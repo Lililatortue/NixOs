@@ -1,2 +1,0 @@
-### setup
-Two default configurations

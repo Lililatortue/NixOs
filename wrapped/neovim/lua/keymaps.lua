@@ -1,27 +1,21 @@
 local opts = { noremap = true, silent = true }
 local keymap = vim.keymap.set
 
+
+-- basic
 keymap("i", "jk", "<ESC>", opts)
 
-keymap("i", "<M-h>", "<Left>", opts)
-keymap("i", "<M-l>", "<Right>", opts)
+-- move --
+keymap("n", "E", "<ESC>", opts)
+    -- panels --
+keymap("n", "g;l", "<C-w>l", opts)
+keymap("n", "g;h", "<C-w>h", opts)
+
 
 keymap("n", "<A-w>", "<C-w><C-w>", opts)
 
 keymap("n", "z{", "zfi{", opts)
 keymap("n", "z(", "zfi(", opts)
-
-keymap("n", "<leader><esc>", "<cmd>:noh<return>", opts)
-
-keymap("n", "<C-Left>", ":vertical resize -2<CR>", opts)
-keymap("n", "<C-Right>", ":vertical resize +2<CR>", opts)
-keymap("n", "<C-Up>", ":resize -2<CR>", opts)
-keymap("n", "<C-Down>", ":resize +2<CR>", opts)
-
-keymap("n", "<C-h>", ":vertical resize -2<CR>", opts)
-keymap("n", "<C-l>", ":vertical resize +2<CR>", opts)
-keymap("n", "<C-k>", ":resize -2<CR>", opts)
-keymap("n", "<C-j>", ":resize +2<CR>", opts)
 
 
 

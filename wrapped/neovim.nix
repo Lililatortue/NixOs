@@ -30,12 +30,14 @@
                         vimPlugins.colorful-menu-nvim
                         vimPlugins.blink-cmp
                         
+                        # navigation
+                        vimPlugins.telescope-nvim
+                        vimPlugins.nvim-tree-lua
+
                         # misc
-                        vimPlugins.oil-nvim
                         vimPlugins.luasnip
                         vimPlugins.vim-fugitive
-                        vimPlugins.gruvbox 
-                        vimPlugins.telescope-nvim
+                        vimPlugins.github-nvim-theme 
                   ];
             };
 

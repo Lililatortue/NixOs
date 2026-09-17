@@ -1,4 +1,5 @@
 require("keymaps")
 require("opts")
-require("colorscheme.everforest")
+require("colorscheme.colors")
 require("lz.n").load("plugins")
+
