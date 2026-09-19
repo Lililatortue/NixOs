@@ -9,7 +9,7 @@
                 inputs.agenix.nixosModules.default
                 ({...}: {
                     nixpkgs.config.allowUnfree = true;
-                    imports = [self.nixosModules.lenovokConfiguration]; 
+                    imports = [self.nixosModules.lenovoConfiguration]; 
                 })
             ];
       });

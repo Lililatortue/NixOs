@@ -15,7 +15,7 @@
         programs.niri.package= sp.niriDynamic;
 
         environment.systemPackages = [
-            sp.terminal
+            sp.ghostty
             pkgs.wl-clipboard
         ];
 

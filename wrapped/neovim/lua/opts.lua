@@ -29,5 +29,3 @@ o.scroll = 6
 o.signcolumn = "yes"
 o.pumheight = 16
 o.winborder = "single"
-
-

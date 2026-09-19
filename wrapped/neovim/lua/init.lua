@@ -1,5 +1,4 @@
 require("keymaps")
 require("opts")
-require("colorscheme.colors")
+require("colors")
 require("lz.n").load("plugins")
-

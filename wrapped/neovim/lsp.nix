@@ -1,121 +1,85 @@
-{ self, ...}:
-{
-      flake.modules.neovim.lua = {pkgs, ...}: 
-      {
-            extraPackages = [
-                  pkgs.lua-language-server
-            ];
-            specs.lua-language-server = {
-                  data = [
-                        pkgs.vimPlugins.nvim-lspconfig
-                        pkgs.vimPlugins.blink-cmp
-                  ];
-                  config = ''vim.lsp.enable("lua_ls")'';
-            };
-     };
+{self, ...}: {
+    # nix lsp wrapper
+    flake.wrappers.neovim-nix = {pkgs, wlib, ...}: {
+        imports = [wlib.wrapperModules.neovim];
 
-      flake.modules.neovim.ts = {pkgs, ...}: 
-      {
-            extraPackages = [
-                  pkgs.typescript-language-server
-            ];
-            specs.ts = {
-                  data = [
-                        pkgs.vimPlugins.nvim-lspconfig
-                  ];
-                  config = ''vim.lsp.enable("ts_ls")'';
-            };
-      };
-
-      flake.modules.neovim.rust = {pkgs, ...}:
-      {
-            extraPackages = [
-                  pkgs.rust-analyzer
-            ]; 
-            specs.rust = {
-                  data = [
-                        pkgs.vimPlugins.nvim-lspconfig
-                  ];
-                  config = ''vim.lsp.enable("rust_analyzer")'';
-            };
-      };
-
-      flake.modules.neovim.python = {pkgs, ...}:
-      {
-            extraPackages = [
-                  pkgs.python3
-                  pkgs.pyright
-            ]; 
-            specs.python = {
-                  data = [
-                        pkgs.vimPlugins.nvim-lspconfig
-                  ];
-                  config = ''vim.lsp.enable("pyright")'';
-            };
-      };
-
-    flake.modules.neovim.go = {pkgs, ...}:
-    {
-        extraPackages = [
-            pkgs.go
-            pkgs.gopls
+        runtimePkgs = [
+            pkgs.nixd
+            pkgs.alejandra
         ];
-        specs.go = {
-            data = [
-                pkgs.vimPlugins.nvim-lspconfig
-            ];
+        specs.nix = {
+             data = [pkgs.vimPlugins.nvim-lspconfig];
+             config ='' vim.lsp.config("nixd", {
+                            cmd = { "nixd" },settings = {nixd = {
+                                nixpkgs = {
+                                    expr = "import <nixpkgs> { }",
+                                },
+                                formatting = {
+                                    command = { "alejandra" },
+                                },
+                            },},
+                        })
+                        vim.lsp.enable("nixd")
+               '';
+        };
+    };
+
+    # lua lsp wrapper
+    flake.wrappers.neovim-lua = {pkgs, wlib, ...}: {
+        imports = [wlib.wrapperModules.neovim];
+    
+        runtimePkgs = [pkgs.lua-language-server];
+    
+        specs.lua-language-server = {
+            data = [pkgs.vimPlugins.nvim-lspconfig];
+            config = ''vim.lsp.enable("lua_ls")'';
+        };
+    };
+    
+    # typescript lsp wrapper
+    flake.wrappers.neovim-ts = {pkgs, wlib, ...}: {
+        imports = [wlib.wrapperModules.neovim];
+
+        runtimePkgs = [pkgs.typescript-language-server];
+
+        specs.typescript-language-server = {
+            data = [pkgs.vimPlugins.nvim-lspconfig];
+            config = ''vim.lsp.enable("ts_ls")'';
+        };
+    };
+
+    # go lsp wrapper
+    flake.wrappers.neovim-go = {pkgs, wlib, ...}: {
+        imports = [wlib.wrapperModules.neovim];
+
+        runtimePkgs = [pkgs.gopls];
+
+        specs.gopls = {
+            data = [pkgs.vimPlugins.nvim-lspconfig];
             config = ''vim.lsp.enable("gopls")'';
         };
     };
 
-    # server stack
-    flake.modules.neovim.nix = {pkgs, ...}:
-    {
-          extraPackages = [
-                pkgs.nixd
-                pkgs.alejandra
-          ]; 
-          specs.nixd = {
-                data = [
-                      pkgs.vimPlugins.nvim-lspconfig
-                ];
-                config = ''
-                vim.lsp.config("nixd", {
-                      cmd = { "nixd" },
-                      settings = {
-                            nixd = {
-                                  nixpkgs = {
-                                        expr = "import <nixpkgs> { }",
-                                  },
-                                  formatting = {
-                                        command = { "alejandra" },
-                                  },
-                                  
-                            },
-                      },
-                })
-                vim.lsp.enable("nixd")
-                '';
-          };
+    # rust lsp wrapper
+    flake.wrappers.neovim-rs = {pkgs, wlib, ...}: {
+        imports = [wlib.wrapperModules.neovim];
+
+        runtimePkgs = [pkgs.rust-analyzer];
+
+        specs.rust-analyzer = {
+            data = [pkgs.vimPlugins.nvim-lspconfig];
+            config = ''vim.lsp.enable("rust_analyzer")'';
+        };
     };
 
 
-      flake.modules.neovim.allServers = {
-            imports = [
-                  self.modules.neovim.lua
-                  self.modules.neovim.ts
-                  self.modules.neovim.rust
-                  self.modules.neovim.python
-                  self.modules.neovim.go
-                  self.modules.neovim.nix
-            ];
-      };
-
-     flake.modules.neovim.sudoServers = {
-            imports = [
-                  self.modules.neovim.lua
-                  self.modules.neovim.nix
-            ];
-      };
+    flake.wrappers.neovim-full = {...}: {
+        imports = [
+            self.wrapperModules.neovim-nix
+            self.wrapperModules.neovim-lua
+            self.wrapperModules.neovim-ts
+            self.wrapperModules.neovim-go
+            self.wrapperModules.neovim-rs
+        ];
+    };
 }
-

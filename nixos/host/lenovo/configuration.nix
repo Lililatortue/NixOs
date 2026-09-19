@@ -36,6 +36,12 @@
                 settings.PermitRootLogin = "no"; 
             };
 
+            boot.loader = {
+                grub.enable = false;
+                systemd-boot.enable = true;
+                efi.canTouchEfiVariables = true;
+            };
+
             system.stateVersion = "25.11"; # Do not change this ffs
       };
 }

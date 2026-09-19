@@ -20,7 +20,7 @@
           { inherit inputs; }
           {
                 imports = [ 
-                    (inputs.import-tree.filterNot (inputs.nixpkgs.lib.hasInfix "secrets") ./modules)
+                    (inputs.import-tree.filterNot (inputs.nixpkgs.lib.hasInfix "secrets") ./nixos)
                     (inputs.import-tree ./wrapped) 
                 ];
           };
