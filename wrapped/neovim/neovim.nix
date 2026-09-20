@@ -1,10 +1,8 @@
 {
     self,
-    wrappers,
     ...
 }: {
     imports = [ 
-        wrappers.flakeModules.wrappers 
         ./lsp.nix
     ];
     
@@ -76,7 +74,7 @@
     };
         
     # final
-    flake.wrappers.default = {wlib, ...}: {
+    flake.wrappers.neovim = {wlib, ...}: {
         imports = [
             wlib.wrapperModules.neovim
             self.wrapperModules.neovim-full
@@ -84,7 +82,7 @@
         ];
     };
     
-    flake.wrappers.dev = {wlib, ...}: {
+    flake.wrappers.neovim-dev = {wlib, ...}: {
         imports = [
             wlib.wrapperModules.neovim
             self.wrapperModules.neovim-full

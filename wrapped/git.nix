@@ -2,7 +2,7 @@
 {
       perSystem= { pkgs, ... }:
       {
-            packages.git = inputs.wrapper-modules.lib.wrapPackage {
+            packages.git = inputs.wrappers.lib.wrapPackage {
                   inherit pkgs;
                   package = pkgs.git;
                   env = rec {

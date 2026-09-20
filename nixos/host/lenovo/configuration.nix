@@ -20,6 +20,7 @@
                 mode = "0400";
             };
             
+            networking.networkmanager.enable = true;
             # cronjob
             # ---------------
             programs.nh = {

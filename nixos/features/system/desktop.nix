@@ -12,10 +12,25 @@
         ];
 
         programs.niri.enable = true;
-        programs.niri.package= sp.niriDynamic;
+        programs.niri.package= sp.niri;
+        
+        services.greetd = {
+            enable = true;
+            settings = {
+               default_session = {
+                    command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri-session";
+                    user = "greeter";
+                };
+            };
+        };
 
         environment.systemPackages = [
+            sp.neovim
+            sp.neovim-dev
             sp.ghostty
+            sp.noctalia
+            #sp.starship
+            sp.git
             pkgs.wl-clipboard
         ];
 
