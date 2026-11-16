@@ -7,8 +7,10 @@
           sp = self.packages."${pkgs.stdenv.hostPlatform.system}";
     in {            
         imports = [
+            self.nixosModules.bash
             self.nixosModules.firefox
             self.nixosModules.direnv
+            self.nixosModules.starship
         ];
 
         programs.niri.enable = true;
@@ -29,7 +31,6 @@
             sp.neovim-dev
             sp.ghostty
             sp.noctalia
-            #sp.starship
             sp.git
             pkgs.wl-clipboard
         ];

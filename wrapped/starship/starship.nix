@@ -1,8 +1,10 @@
-{ inputs, self, ... }: {
-    flake.nixosModules.starship = {pkgs, ...}: {
-          programs.starship = {
-                enable = true;
-                settings = builtins.fromTOML (builtins.readFile ./starship.toml);
-          };
+{
+    ...
+}: {
+    flake.nixosModules.starship = {...}: {
+        programs.starship = {
+              enable = true;
+              settings = builtins.fromTOML (builtins.readFile ./starship.toml);
+        };
     };
 }

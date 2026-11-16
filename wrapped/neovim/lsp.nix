@@ -61,6 +61,18 @@
     };
 
     # rust lsp wrapper
+    flake.wrappers.neovim-zig = {pkgs, wlib, ...}: {
+        imports = [wlib.wrapperModules.neovim];
+
+        runtimePkgs = [pkgs.zls];
+
+        specs.rust-analyzer = {
+            data = [pkgs.vimPlugins.nvim-lspconfig];
+            config = ''vim.lsp.enable("zls")'';
+        };
+    };
+
+    # rust lsp wrapper
     flake.wrappers.neovim-rs = {pkgs, wlib, ...}: {
         imports = [wlib.wrapperModules.neovim];
 
@@ -77,6 +89,7 @@
         imports = [
             self.wrapperModules.neovim-nix
             self.wrapperModules.neovim-lua
+            self.wrapperModules.neovim-zig
             self.wrapperModules.neovim-ts
             self.wrapperModules.neovim-go
             self.wrapperModules.neovim-rs

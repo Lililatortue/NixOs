@@ -56,7 +56,7 @@
                     pkgs.vimPlugins.lz-n
     
                     #style
-                    pkgs.vimPlugins.monokai-pro-nvim
+                    pkgs.vimPlugins.gruvbox-nvim
                     pkgs.vimPlugins.nvim-web-devicons
                     pkgs.vimPlugins.nvim-cokeline
                 ];

@@ -7,6 +7,7 @@
         settings = {
             font-size = 14;
             window-decoration = false;
+            background-opacity = 0.75;            
 
             theme = "${./themes/several-circles}";
         };
