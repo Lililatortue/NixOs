@@ -66,7 +66,7 @@
 
         runtimePkgs = [pkgs.zls];
 
-        specs.rust-analyzer = {
+        specs.zls = {
             data = [pkgs.vimPlugins.nvim-lspconfig];
             config = ''vim.lsp.enable("zls")'';
         };
