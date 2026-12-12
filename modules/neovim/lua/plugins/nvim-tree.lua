@@ -13,6 +13,8 @@ return {
             vim.keymap.set("n", "l", api.node.open.edit, opts("Open file"))
             vim.keymap.set("n", "h", api.node.navigate.parent_close, opts("Close folder"))
             vim.keymap.set("n", "i", api.fs.create, opts("create a file or folder"))
+            vim.keymap.set("n", "c", api.fs.copy.node, opts("copy a file or folder"))
+            vim.keymap.set("n", "p", api.fs.paste, opts("paste a file or folder"))
             vim.keymap.set("n", "u", api.fs.rename, opts("update name of a file or folder"))
             vim.keymap.set("n", "d", api.fs.remove, opts("delete file or folder"))
             vim.keymap.set("n", "a", api.filter.dotfiles.toggle, opts(""))

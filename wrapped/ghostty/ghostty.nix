@@ -1,7 +1,4 @@
-{
-    ...
-}: {     
-
+{ ... }: {     
     flake.wrappers.ghostty = {wlib, ...}: {
         imports = [wlib.wrapperModules.ghostty];
         settings = {
@@ -10,6 +7,10 @@
             background-opacity = 0.75;            
 
             theme = "${./themes/several-circles}";
+            keybind = [
+                "alt+o=new_split:right"
+                "alt+shift+o=close_surface"
+            ];
         };
     };
 }

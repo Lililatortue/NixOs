@@ -8,11 +8,14 @@
         imports = [wlib.wrapperModules.niri]; 
         
         runtimePkgs = [
-            pkgs.swaybg
+            pkgs.xwayland-satellite
         ];
 
         settings = {
-            spawn-at-startup = [ [ "swaybg" "-i" "${./background.jpg}" "-m" "fill" ] ];
+            spawn-at-startup = [ 
+                ["xwayland-satellite"]
+                [ "notaclia" ]
+            ];
             
             window-rule = {
                 geometry-corner-radius = 5;
@@ -53,6 +56,5 @@
                 }
             '';
         };
-    };
-     
+    };     
 }
