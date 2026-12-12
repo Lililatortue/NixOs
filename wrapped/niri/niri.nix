@@ -12,7 +12,7 @@
         ];
 
         settings = {
-            spawn-at-startup = [ [ "swaybg" "-i" "${./background.jpg}" "-m" "fill" ] ];
+            spawn-at-startup = [ "noctalia" ];
             
             window-rule = {
                 geometry-corner-radius = 5;

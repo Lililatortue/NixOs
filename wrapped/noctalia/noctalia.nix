@@ -2,6 +2,6 @@
     ...
 }: {     
     flake.wrappers.noctalia = {wlib, ...}: {
-        imports = [wlib.wrapperModules.noctalia-shell]; 
+        imports = [wlib.wrapperModules.noctalia]; 
     };
 }
