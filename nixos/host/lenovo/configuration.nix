@@ -38,6 +38,7 @@
                 enable = true;
                 settings.PermitRootLogin = "no"; 
             };
+            services.upower.enable = true;
 
             boot.loader = {
                 grub.enable = false;
