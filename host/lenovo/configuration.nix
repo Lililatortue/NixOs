@@ -2,7 +2,8 @@
 
     imports = [
         ./hardware.nix
-        ./desktop.nix
+        ./env.nix
+        ./gui.nix
         self.nixosModules.user
     ];
 
@@ -42,6 +43,7 @@
         pulse.enable = true;
     };
 
+
     # hygiene
     # ---------------
     programs.nh = {
@@ -56,6 +58,8 @@
 
     # misc
     # ---------------     
+    services.upower.enable = true;
+
     programs.nix-ld = {
         enable = true;
         libraries = [

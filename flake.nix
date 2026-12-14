@@ -4,35 +4,25 @@
     inputs = {
         nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";           
         sops-nix.url= "github:Mic92/sops-nix";
-        wrapper.url = "github:nix-community/nix-wrapper-modules";
+        wrappers.url= "github:nix-community/nix-wrapper-modules";
     }; 
 
-    outputs= {self, nixpkgs, wrapper, ... }@inputs: {
+    outputs= {self, nixpkgs, wrappers, ... }@inputs: { 
 
-        # shared user defaults
-        nixosModules.user = import ./modules/user.nix;
-
-
+        
         nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
-            specialArgs = { inherit self inputs; };
+            specialArgs = { inherit self inputs ; };
+
             modules = [
+                { nixpkgs.config.allowUnfree = true; }
                ./host/lenovo/configuration.nix
-                {
-                    nixpkgs.config.allowUnfree = true;
-                }
-
                 inputs.sops-nix.nixosModules.sops
-
-                # packages
-                # ---------------
-                (wrapper.lib.getInstallModule {
-                    name = "neovim";
-                    value = import ./modules/neovim/neovim.nix;
-                }) {
-                    #wrappers.neovim.specs.ts.enable   = true;
-                    #wrappers.neovim.specs.rust.enable = true;
-                    #wrappers.neovim.specs.java.enable = true;
+                
+                # wrapped tools
+                # ----------------
+                {
+                    package.
                 }
             ];
         };
@@ -54,6 +44,5 @@
         #       ./host/macmini/configuration.nix 
         #    ];
         #};
-
     };
 }

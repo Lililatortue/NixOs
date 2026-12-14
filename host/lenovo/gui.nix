@@ -1,13 +1,18 @@
-{
-    ...
-}: {        
-    #-----------------------
-    # wrapper modules
-    #-----------------------         
-    flake.wrappers.niri = {pkgs, wlib, ...}: {
-        imports = [wlib.wrapperModules.niri]; 
-        
+{ inputs, pkgs, ... }: {
+    # for dogfooding
+    # ---------------
+    virtualisation.vmVariant = {
+      virtualisation.qemu.options = [
+        "-device virtio-vga-gl"
+        "-display gtk,gl=on"
+      ];
+    };
+
+    programs.niri.enable  = true;
+    programs.niri.package = inputs.wrappers.wrappers.niri.wrap {
+        inherit pkgs;
         runtimePkgs = [
+            pkgs.noctalia 
             pkgs.xwayland-satellite
         ];
 
@@ -41,7 +46,7 @@
                 # move workspace
                 "Mod+K".focus-workspace-up   = _: {};
                 "Mod+J".focus-workspace-down = _: {};
-    
+        
                 # move between panels 
                 "Mod+H".focus-column-left = _: {};
                 "Mod+L".focus-column-right= _: {};
@@ -49,12 +54,21 @@
                 # print screen
                 Print.screenshot-screen= _:{};
             };
-            extraConfig = ''
-                layer-rule {
-                    match namespace="^wallpaper$"
-                    place-within-backdrop true
-                }
-            '';
         };
-    };     
+    };
+
+    programs.noctalia = {
+        enable = true;
+        recommendedServices.enable = true;
+    };
+
+    services.greetd = {
+        enable = true;
+        settings = {
+           default_session = {
+                command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd ${pkgs.niri}/bin/niri --config /etc/niri/config.kdl";
+                user = "greeter";
+            };
+        };
+    };
 }
