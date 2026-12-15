@@ -1,16 +1,15 @@
-{ ... }: {     
-    flake.wrappers.ghostty = {wlib, ...}: {
-        imports = [wlib.wrapperModules.ghostty];
-        settings = {
-            font-size = 14;
-            window-decoration = false;
-            background-opacity = 0.75;            
+{ inputs, pkgs, ... }:
+inputs.wrappers.wrappers.ghostty.wrap {
+    inherit pkgs;   
 
-            theme = "${./themes/several-circles}";
-            keybind = [
-                "alt+o=new_split:right"
-                "alt+shift+o=close_surface"
-            ];
-        };
+    settings = {
+        font-size = 14;
+        window-decoration = false;
+        background-opacity = 0.75;
+        theme= "Gruvbox Dark Hard";
+        keybind = [
+            "alt+o=new_split:right"
+            "alt+shift+o=close_surface"
+        ];
     };
 }

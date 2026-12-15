@@ -5,5 +5,4 @@
           initialPassword = "123";
     };
     users.groups.lililatortue = {};            
-    virtualisation.docker.enable = true;
 }

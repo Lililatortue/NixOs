@@ -7,34 +7,37 @@
         wrappers.url= "github:nix-community/nix-wrapper-modules";
     }; 
 
-    outputs= {self, nixpkgs, wrappers, ... }@inputs: { 
+    outputs= {self, nixpkgs, wrappers, ... }@inputs: {
 
-        
+        # thinkpad t14
+        # ---------------
         nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
-            specialArgs = { inherit self inputs ; };
+            specialArgs = { inherit self inputs; };
 
             modules = [
                 { nixpkgs.config.allowUnfree = true; }
-               ./host/lenovo/configuration.nix
+                ./host/lenovo/configuration.nix
+                ./modules/user.nix
                 inputs.sops-nix.nixosModules.sops
-                
-                # wrapped tools
-                # ----------------
-                {
-                    package.
-                }
             ];
         };
 
 
-        #nixosConfiguration.minipc = nixpkgs.lib.nixosSystem {
-        #    system = "x86-64_linux";
-        #    specialArgs = { inherit self inputs; };
-        #    modules= [
-        #       ./host/minipc/configuration.nix 
-        #    ];
-        #};
+
+
+        # minipc
+        # ---------------
+        nixosConfiguration.minipc = nixpkgs.lib.nixosSystem {
+            system = "x86-64_linux";
+            specialArgs = { inherit self inputs; };
+            modules = [
+                { nixpkgs.config.allowUnfree = true; }
+                ./host/minipc/configuration.nix 
+                inputs.sops-nix.nixosModules.sops 
+                ./modules/user.nix
+            ];
+        };
 
 
         #nixosConfiguration.macmini = nixpkgs.lib.nixosSystem {

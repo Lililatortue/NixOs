@@ -36,4 +36,3 @@ format = '[$context](blue bold)'
 [gcloud]
 disabled = true
 format = 'on [$symbol$account(@$domain)(\($project\))]($style)'
-detect_env_vars = ["CLOUDSDK_CORE_PROJECT", "GOOGLE_APPLICATION_CREDENTIALS"]

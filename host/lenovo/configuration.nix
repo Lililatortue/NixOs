@@ -1,25 +1,32 @@
 { self, pkgs, ... }: {
-
     imports = [
         ./hardware.nix
         ./env.nix
         ./gui.nix
-        self.nixosModules.user
     ];
 
     nix.settings.experimental-features = ["nix-command" "flakes"];  
-    virtualisation.docker.enable = true;
+
 
     time.timeZone = "America/Montreal";
 
     # secrets
     # ---------------
     sops = {
-
+    
     };
 
+    # user
+    # ---------------
+    users.users.lililatortue = {
+          isNormalUser = true;     
+          extraGroups = [ "docker" "wheel" "networkmanager" "dialout" ];                   
+          initialPassword = "123";
+    };
+    users.groups.lililatortue = {};            
 
-    # networking
+
+    # network
     # ---------------
     networking.networkmanager.enable = true;
     networking.firewall = {
@@ -55,6 +62,18 @@
         };
     };
     
+    # virutalisation
+    # ---------------     
+    virtualisation.docker.enable = true;
+
+    virtualisation.vmVariant = {
+        virtualisation.qemu.options = [
+            "-device virtio-vga-gl"
+            "-display gtk,gl=on"
+        ];
+    };
+
+
 
     # misc
     # ---------------     

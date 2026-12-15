@@ -1,18 +1,17 @@
-{ pkgs, ... }: let
-
-    pkgNvim = import ../../modules/neovim/module.nix;
-    pkgStartship = import ../../modules/noctalia.nix;
-    pkgPacketTracer = import ../../modules/packet_tracer;
-
+{ inputs, pkgs, ... }: let
+    pkgNvim = import ../../modules/neovim/module.nix {inherit inputs pkgs; };
+    pkgGhostty = import ../../modules/ghostty.nix {inherit inputs pkgs; };
+    pkgStarship= import ../../modules/starship/module.nix {inherit inputs pkgs; };
 in {
 
     environment.systemPackages = [
     # dev tools
     # ---------------
-        pkgNvim.laptop
+        pkgNvim.neovim-laptop 
+        pkgGhostty
+        pkgStarship
         pkgs.intellij-idea # sadly
         pkgs.git
-        pkgs.ghostty
     
     # misc tools
     # ---------------
@@ -21,11 +20,12 @@ in {
 
     # misc
     # ---------------
-        pkgs.libre-office
         pkgs.firefox 
-        pkgs.libre-office
+        pkgs.libreoffice
         pkgs.anki-bin
     ];
+    programs.starship.enable=true;
+
     environment.variables = {
         EDITOR  = "nvim"; 
         BROWSER = "firefox"; 
@@ -54,4 +54,9 @@ in {
     services.tailscale = {
         enable = true;
     };
+
+    services.openssh = {
+        enable = true;
+    };
+
 }

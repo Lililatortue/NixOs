@@ -1,26 +1,20 @@
-# idea:
-# I have multiple host, depending on host, I want to package neovim in specific ways
-# So laptop would have: nix, lua, rust, java lsps
-# while my minipc would need: nix, lua, python
-#
-# overall objective
-#
-# neovim-server -> neovim-config + lsp-nix, lsp-lua, lsp-rust, lsp-java
-#                         |            |        |
-#                       same         same     same
-#                        |            |        |
-# neovim-laptop -> neovim-config + lsp-nix, lsp-lua, lsp-python, lsp-yaml
-#
-
-{ inputs, wlib, pkgs, ... }: let 
+{ inputs, pkgs, ... }: let 
     # general-config
     # ---------------
     neovim-config = { wlib, pkgs, ... }: {
         imports = [ wlib.wrapperModules.neovim ];
 
-        config.config_directory = ./.;
+        config.settings.config_directory = ./.;
+
+        config.specs.init = {
+            before = ["MAIN_INIT"];
+            config = "require('init')";
+            data = null;
+        };
     
         config.specs.eagerPlugins = {
+            after = ["init"];
+            before = ["MAIN_INIT"];
             data = with pkgs.vimPlugins; [
                 lz-n
                 plenary-nvim
@@ -30,6 +24,7 @@
                 blink-cmp
                 nvim-tree-lua
                 nvim-web-devicons
+                gruvbox-nvim
             ];
         };
 
@@ -38,10 +33,9 @@
             data = with pkgs.vimPlugins; [
                 fzf-lua
                 lazydev-nvim
-                fugitive    
-                todo-nvim
+                vim-fugitive    
                 nvim-autopairs
-                cokeline
+                nvim-cokeline
             ];
         };
     };
@@ -68,7 +62,7 @@
 
         specs.lua = {
             data = [ pkgs.vimPlugins.nvim-lspconfig ];
-            config = '''';
+            config = ''vim.lsp.enable("lua_ls")'';
         };
 
     };
@@ -101,7 +95,7 @@
     lsp-java = { wlib, pkgs, ... }: {
         imports = [ wlib.wrapperModules.neovim ];
         
-        runtimePkgs = [];
+        runtimePkgs = [ pkgs.rust-analyzer ];
 
         specs.java = {
             data = [ pkgs.vimPlugins.nvim-lspconfig ];
@@ -113,7 +107,7 @@
     lsp-python = { wlib, pkgs, ... }: {
         imports = [ wlib.wrapperModules.neovim ];
         
-        runtimePkgs = [];
+        runtimePkgs = [ ];
 
         specs.python = {
             data = [ pkgs.vimPlugins.nvim-lspconfig ];
@@ -125,19 +119,19 @@ in {
     # package
     # ---------------
     neovim-laptop = inputs.wrappers.wrappers.neovim.wrap {
-        inherit wlib pkgs;
+        inherit pkgs;
         imports = [
             neovim-config
             lsp-nix
-            lsp-ts
             lsp-lua
+            lsp-ts
             lsp-rust
             lsp-java
         ];
     };
 
     neovim-server = inputs.wrappers.wrappers.neovim.wrap {
-        inherit wlib pkgs;
+        inherit pkgs;
         imports = [
             neovim-config
             lsp-nix
