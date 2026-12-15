@@ -2,23 +2,50 @@
     description = "My Custom System Environment Flake";
 
     inputs = {
-          nixpkgs.url   = "github:nixos/nixpkgs/nixos-unstable";
-      
-          flake-parts.url = "github:hercules-ci/flake-parts";
-          import-tree.url = "github:vic/import-tree";
-          wrappers.url = "github:BirdeeHub/nix-wrapper-modules";          
-
-          agenix.url = "github:ryantm/agenix";
+        nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";           
+        sops-nix.url= "github:Mic92/sops-nix";
+        wrappers.url= "github:nix-community/nix-wrapper-modules";
     }; 
-    outputs ={
-        wrappers,
-        ...
-    }@inputs: 
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-        imports = [ 
-            wrappers.flakeModules.wrappers
-            (inputs.import-tree.filterNot (inputs.nixpkgs.lib.hasInfix "secrets") ./nixos)
-            (inputs.import-tree ./wrapped) 
-        ];
+
+    outputs= {self, nixpkgs, wrappers, ... }@inputs: {
+
+        # thinkpad t14
+        # ---------------
+        nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = { inherit self inputs; };
+
+            modules = [
+                { nixpkgs.config.allowUnfree = true; }
+                ./host/lenovo/configuration.nix
+                ./modules/user.nix
+                inputs.sops-nix.nixosModules.sops
+            ];
+        };
+
+
+
+
+        # minipc
+        # ---------------
+        nixosConfiguration.minipc = nixpkgs.lib.nixosSystem {
+            system = "x86-64_linux";
+            specialArgs = { inherit self inputs; };
+            modules = [
+                { nixpkgs.config.allowUnfree = true; }
+                ./host/minipc/configuration.nix 
+                inputs.sops-nix.nixosModules.sops 
+                ./modules/user.nix
+            ];
+        };
+
+
+        #nixosConfiguration.macmini = nixpkgs.lib.nixosSystem {
+        #    system = "aarch64-darwin";
+        #    specialArgs = { inherit self inputs; };
+        #    modules= [
+        #       ./host/macmini/configuration.nix 
+        #    ];
+        #};
     };
 }

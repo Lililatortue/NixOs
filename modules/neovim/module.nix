@@ -1,0 +1,142 @@
+{ inputs, pkgs, ... }: let 
+    # general-config
+    # ---------------
+    neovim-config = { wlib, pkgs, ... }: {
+        imports = [ wlib.wrapperModules.neovim ];
+
+        config.settings.config_directory = ./.;
+
+        config.specs.init = {
+            before = ["MAIN_INIT"];
+            config = "require('init')";
+            data = null;
+        };
+    
+        config.specs.eagerPlugins = {
+            after = ["init"];
+            before = ["MAIN_INIT"];
+            data = with pkgs.vimPlugins; [
+                lz-n
+                plenary-nvim
+                nvim-lspconfig
+                nvim-treesitter.withAllGrammars
+
+                blink-cmp
+                nvim-tree-lua
+                nvim-web-devicons
+                gruvbox-nvim
+            ];
+        };
+
+        config.specs.lazyPlugins = {
+            lazy = true;
+            data = with pkgs.vimPlugins; [
+                fzf-lua
+                lazydev-nvim
+                vim-fugitive    
+                nvim-autopairs
+                nvim-cokeline
+            ];
+        };
+    };
+
+    # lsp's
+    # ---------------
+
+    lsp-nix = { wlib, pkgs, ... }: {
+        imports = [ wlib.wrapperModules.neovim ];
+        
+        runtimePkgs = [ pkgs.nixd pkgs.alejandra ];
+
+        specs.nix = {
+            data = [ pkgs.vimPlugins.nvim-lspconfig ];
+            config = '''';
+        };
+    };
+
+
+    lsp-lua = { wlib, pkgs,  ... }: {
+        imports = [ wlib.wrapperModules.neovim ];
+        
+        runtimePkgs = [ pkgs.lua-language-server ];
+
+        specs.lua = {
+            data = [ pkgs.vimPlugins.nvim-lspconfig ];
+            config = ''vim.lsp.enable("lua_ls")'';
+        };
+
+    };
+
+
+    lsp-ts = { wlib, pkgs, ... }: {
+        imports = [ wlib.wrapperModules.neovim ];
+        
+        runtimePkgs = [];
+
+        specs.ts = {
+            data = [ pkgs.vimPlugins.nvim-lspconfig ];
+            config = '''';
+        };
+
+    };
+
+    lsp-rust = { wlib, pkgs, ... }: {
+        imports = [ wlib.wrapperModules.neovim ];
+        
+        runtimePkgs = [];
+
+        specs.rust = {
+            data = [ pkgs.vimPlugins.nvim-lspconfig ];
+            config = '''';
+        };
+
+    };
+
+    lsp-java = { wlib, pkgs, ... }: {
+        imports = [ wlib.wrapperModules.neovim ];
+        
+        runtimePkgs = [ pkgs.rust-analyzer ];
+
+        specs.java = {
+            data = [ pkgs.vimPlugins.nvim-lspconfig ];
+            config = '''';
+        };
+
+    };
+
+    lsp-python = { wlib, pkgs, ... }: {
+        imports = [ wlib.wrapperModules.neovim ];
+        
+        runtimePkgs = [ ];
+
+        specs.python = {
+            data = [ pkgs.vimPlugins.nvim-lspconfig ];
+            config = '''';
+        }; 
+    };
+
+in { 
+    # package
+    # ---------------
+    neovim-laptop = inputs.wrappers.wrappers.neovim.wrap {
+        inherit pkgs;
+        imports = [
+            neovim-config
+            lsp-nix
+            lsp-lua
+            lsp-ts
+            lsp-rust
+            lsp-java
+        ];
+    };
+
+    neovim-server = inputs.wrappers.wrappers.neovim.wrap {
+        inherit pkgs;
+        imports = [
+            neovim-config
+            lsp-nix
+            lsp-lua
+            lsp-python
+        ];
+    };
+}
