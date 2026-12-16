@@ -18,7 +18,8 @@
 
         secrets.tailscale_auth_key = {};
     };
-
+    
+    
     # user
     # ---------------
     users.users.lililatortue = {

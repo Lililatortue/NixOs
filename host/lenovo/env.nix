@@ -20,6 +20,7 @@ in {
 
     # apps
     # ---------------
+        pkgs.bitwarden-cli
         pkgs.discord
         pkgs.firefox 
         pkgs.libreoffice
