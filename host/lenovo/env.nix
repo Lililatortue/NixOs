@@ -25,6 +25,7 @@ in {
         pkgs.libreoffice
         pkgs.anki-bin
         pkgs.ciscoPacketTracer9
+        pkgs.bitwarden-cli
     ];
 
     programs.starship.enable=true;
