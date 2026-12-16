@@ -18,7 +18,6 @@
             modules = [
                 { nixpkgs.config.allowUnfree = true; }
                 ./host/lenovo/configuration.nix
-                ./modules/user.nix
                 inputs.sops-nix.nixosModules.sops
             ];
         };
@@ -33,7 +32,6 @@
             modules = [
                 { nixpkgs.config.allowUnfree = true; }
                 ./host/minipc/configuration.nix 
-                ./modules/user.nix
                 inputs.sops-nix.nixosModules.sops 
             ];
         };
@@ -46,7 +44,6 @@
 
             modules= [
                 ./host/macmini/configuration.nix 
-                ./modules/user.nix
                 inputs.sops-nix.nixosModules.sops 
             ];
         };

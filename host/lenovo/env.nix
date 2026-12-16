@@ -12,19 +12,21 @@ in {
         pkgStarship
         pkgs.intellij-idea # sadly
         pkgs.git
-    
+ 
     # misc tools
     # ---------------
         pkgs.wl-clipboard
         pkgs.net-tools
 
-    # misc
+    # apps
     # ---------------
         pkgs.discord
         pkgs.firefox 
         pkgs.libreoffice
         pkgs.anki-bin
+        pkgs.ciscoPacketTracer9
     ];
+
     programs.starship.enable=true;
 
     environment.variables = {
