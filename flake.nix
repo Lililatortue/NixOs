@@ -24,28 +24,31 @@
         };
 
 
-
-
         # minipc
         # ---------------
         nixosConfiguration.minipc = nixpkgs.lib.nixosSystem {
             system = "x86-64_linux";
             specialArgs = { inherit self inputs; };
+
             modules = [
                 { nixpkgs.config.allowUnfree = true; }
                 ./host/minipc/configuration.nix 
-                inputs.sops-nix.nixosModules.sops 
                 ./modules/user.nix
+                inputs.sops-nix.nixosModules.sops 
             ];
         };
 
+        # macmini
+        # ---------------
+        nixosConfiguration.macmini = nixpkgs.lib.nixosSystem {
+            system = "aarch64-darwin";
+            specialArgs = { inherit self inputs; };
 
-        #nixosConfiguration.macmini = nixpkgs.lib.nixosSystem {
-        #    system = "aarch64-darwin";
-        #    specialArgs = { inherit self inputs; };
-        #    modules= [
-        #       ./host/macmini/configuration.nix 
-        #    ];
-        #};
+            modules= [
+                ./host/macmini/configuration.nix 
+                ./modules/user.nix
+                inputs.sops-nix.nixosModules.sops 
+            ];
+        };
     };
 }

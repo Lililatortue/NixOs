@@ -1,4 +1,8 @@
 keys:
-  - &laptop age
+  - &laptop  age12tqzwlne5am8sfh2e7xjt78rdpat6nluyg4m4sp4ycc8lrjg0qtqm5sc7q
 
-
+creation_rules:
+  - path_regex: secrets/secret.yaml$
+    key_groups:
+      - age:
+          - *laptop

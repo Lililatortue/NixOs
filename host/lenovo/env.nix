@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }: let
+{ config, inputs, pkgs, ... }: let
     pkgNvim = import ../../modules/neovim/module.nix {inherit inputs pkgs; };
     pkgGhostty = import ../../modules/ghostty.nix {inherit inputs pkgs; };
     pkgStarship= import ../../modules/starship/module.nix {inherit inputs pkgs; };
@@ -20,6 +20,7 @@ in {
 
     # misc
     # ---------------
+        pkgs.discord
         pkgs.firefox 
         pkgs.libreoffice
         pkgs.anki-bin
@@ -53,6 +54,7 @@ in {
     # ---------------
     services.tailscale = {
         enable = true;
+        authKeyFile = config.sops.secrets.tailscale_auth_key.path;
     };
 
     services.openssh = {

@@ -50,7 +50,7 @@
 
         specs.nix = {
             data = [ pkgs.vimPlugins.nvim-lspconfig ];
-            config = '''';
+            config = ''vim.lsp.enable("nixd")'';
         };
     };
 
@@ -71,11 +71,11 @@
     lsp-ts = { wlib, pkgs, ... }: {
         imports = [ wlib.wrapperModules.neovim ];
         
-        runtimePkgs = [];
+        runtimePkgs = [pkgs.typescript-language-server];
 
         specs.ts = {
             data = [ pkgs.vimPlugins.nvim-lspconfig ];
-            config = '''';
+            config = ''vim.lsp.enable("ts_ls")'';
         };
 
     };
@@ -83,11 +83,11 @@
     lsp-rust = { wlib, pkgs, ... }: {
         imports = [ wlib.wrapperModules.neovim ];
         
-        runtimePkgs = [];
+        runtimePkgs = [pkgs.rust-analyzer];
 
         specs.rust = {
             data = [ pkgs.vimPlugins.nvim-lspconfig ];
-            config = '''';
+            config = ''vim.lsp.enable("rust_analyzer")'';
         };
 
     };
@@ -95,11 +95,11 @@
     lsp-java = { wlib, pkgs, ... }: {
         imports = [ wlib.wrapperModules.neovim ];
         
-        runtimePkgs = [ pkgs.rust-analyzer ];
+        runtimePkgs = [ pkgs.jdt-language-server ];
 
         specs.java = {
             data = [ pkgs.vimPlugins.nvim-lspconfig ];
-            config = '''';
+            config = ''vim.lsp.enable("jdtls")'';
         };
 
     };

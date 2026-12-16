@@ -5,6 +5,7 @@ in {
 
     programs.niri.enable  = true;
     programs.niri.package = pkgNiri;
+
     programs.noctalia = {
         enable = true;
         recommendedServices.enable = true;

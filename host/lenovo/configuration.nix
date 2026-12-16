@@ -13,7 +13,10 @@
     # secrets
     # ---------------
     sops = {
-    
+        defaultSopsFile = ../../secrets/secret.yaml;
+        age.keyFile = "/home/lililatortue/.config/sops/age/keys.txt";
+
+        secrets.tailscale_auth_key = {};
     };
 
     # user
