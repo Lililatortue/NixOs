@@ -26,6 +26,8 @@ inputs.wrappers.wrappers.niri.wrap {
             };
         };
         binds = {
+            "Mod+W".spawn-sh = "discord";
+            "Mod+E".spawn-sh = "libreoffice";
             "Mod+Q".spawn-sh = "ghostty";
             "Mod+B".spawn-sh = "firefox";
                 
