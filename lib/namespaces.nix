@@ -1,4 +1,10 @@
-{ inputs, ... }: {
+mk={ path, ... }: 
+    
+    builtins.mapAttrs ({name: type: 
+        if type == "regular" then 
+
+        else 
+    })(builtins.readDir path)
 
     # auto discovery and returning attribut sets
     # ./<root> 
@@ -12,5 +18,4 @@
     # namespaces.<root>.<attrset <- 2.nix>
 
     
-
 }
