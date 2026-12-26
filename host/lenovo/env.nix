@@ -17,6 +17,8 @@ in {
     # ---------------
         pkgs.wl-clipboard
         pkgs.net-tools
+        pkgs.curl
+        pkgs.jq
 
     # apps
     # ---------------
@@ -24,6 +26,7 @@ in {
         pkgs.discord
         pkgs.firefox 
         pkgs.libreoffice
+        pkgs.zathura
         pkgs.anki-bin
         pkgs.ciscoPacketTracer9
         pkgs.bitwarden-cli

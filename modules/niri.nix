@@ -30,6 +30,7 @@ inputs.wrappers.wrappers.niri.wrap {
             "Mod+E".spawn-sh = "libreoffice";
             "Mod+Q".spawn-sh = "ghostty";
             "Mod+B".spawn-sh = "firefox";
+            "Mod+I".spawn-sh = "intellij-idea";
                 
             "Mod+C".close-window    = _: {};
             "Mod+f".maximize-column = _: {};

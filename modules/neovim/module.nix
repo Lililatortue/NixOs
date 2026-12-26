@@ -40,9 +40,9 @@
         };
     };
 
+
     # lsp's
     # ---------------
-
     lsp-nix = { wlib, pkgs, ... }: {
         imports = [ wlib.wrapperModules.neovim ];
         
@@ -115,6 +115,21 @@
         }; 
     };
 
+    shaders = { wlib, pkgs, ... }: {
+        runtimePkgs = [ 
+            pkgs.glsl_analyzer 
+            pkgs.glslang
+            pkgs.glslviewer
+        ];
+        
+        specs.glsl = {
+            data = [ 
+                pkgs.vimPlugins.nvim-lspconfig
+            ];
+            config = ''vim.lsp.enable("glsl_analyzer")'';
+        };
+    };
+
 in { 
     # package
     # ---------------
@@ -127,6 +142,7 @@ in {
             lsp-ts
             lsp-rust
             lsp-java
+            shaders
         ];
     };
 
