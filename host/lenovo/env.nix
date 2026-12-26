@@ -1,15 +1,12 @@
-{ config, inputs, pkgs, ... }: let
-    pkgNvim = import ../../modules/neovim/module.nix {inherit inputs pkgs; };
-    pkgGhostty = import ../../modules/ghostty.nix {inherit inputs pkgs; };
-    pkgStarship= import ../../modules/starship/module.nix {inherit inputs pkgs; };
-in {
+{ config, inputs, pkgs, com, ... }: {
 
     environment.systemPackages = [
     # dev tools
     # ---------------
-        pkgNvim.neovim-laptop 
-        pkgGhostty
-        pkgStarship
+        com.example.neovim.neovim-laptop 
+        com.example.ghostty
+        com.example.starship
+
         pkgs.intellij-idea # sadly
         pkgs.git
  
@@ -29,7 +26,6 @@ in {
         pkgs.zathura
         pkgs.anki-bin
         pkgs.ciscoPacketTracer9
-        pkgs.bitwarden-cli
     ];
 
     programs.starship.enable=true;

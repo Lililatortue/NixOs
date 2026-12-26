@@ -1,21 +1,61 @@
-mk={ path, ... }: 
+
+#   directory: 
+#       NixOS {
+#           host/
+#           pkgs/
+#               ghostty.nix
+#               editor/
+#                   default.nix
+#           flake.nix
+#       }
+#   flake.nix -> namespace ./pkgs/
+#   would create attrSet: 
+#   com.example = {
+#       ghostty,
+#       editor = { 
+#           neovim-laptop
+#           neovim-server
+#       },
+#   }
+#   
+#   so to call this package i would fetch from attrSet
+#   environment.systemPackages = [
+#       com.example.editor.neovim-laptop,
+#       pkgs.net-tools
+#   ]
+
+
+{ inputs, lib, pkgs, root }:
+let
+
+  dirSet = name: nodes: {
+    ${name} = nodes;
+  };
+
     
-    builtins.mapAttrs ({name: type: 
-        if type == "regular" then 
+  pkgSet =
+    name: value:
+    if name == "default.nix" || name == "module.nix" then
+      value
+    else
+      {
+        ${lib.removeSuffix ".nix" name} = value;
+      };
 
-        else 
-    })(builtins.readDir path)
 
-    # auto discovery and returning attribut sets
-    # ./<root> 
-    # |-<dir/>
-    #     |- <1.nix>
-    # |
-    # |-<2.nix>
-    #
-    # would return
-    # namespaces.<root>.<dir>.<attrset <- 1.nix>
-    # namespaces.<root>.<attrset <- 2.nix>
-
-    
-}
+  findNixFilesFn =
+    dir:
+    lib.concatMapAttrs (
+      name: type:
+      let
+        fullPath = dir + "/${name}";
+      in
+      if type == "directory" then
+        dirSet name (findNixFilesFn fullPath)
+      else if type == "regular" && lib.hasSuffix ".nix" name then
+        pkgSet name (import fullPath { inherit inputs pkgs; })
+      else
+        { }
+    ) (builtins.readDir dir);
+in
+findNixFilesFn root

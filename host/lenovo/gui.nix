@@ -1,10 +1,9 @@
-{ config, inputs, pkgs, ... }: let
-    pkgNiri = import ../../modules/niri.nix {inherit inputs pkgs; };
+{ config, inputs, pkgs, com, ... }: let
     niriPkg = config.programs.niri.package;
 in { 
 
     programs.niri.enable  = true;
-    programs.niri.package = pkgNiri;
+    programs.niri.package = com.example.niri;
 
     programs.noctalia = {
         enable = true;

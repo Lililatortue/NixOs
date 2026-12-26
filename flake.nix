@@ -7,13 +7,21 @@
         wrappers.url= "github:nix-community/nix-wrapper-modules";
     }; 
 
-    outputs= {self, nixpkgs, wrappers, ... }@inputs: {
+    outputs= {self, nixpkgs, wrappers, ... }@inputs:
+    let
+        pkgs = nixpkgs.legacyPackages."x86_64-linux";
+        com.example = import ./lib/namespaces.nix {
+            inherit inputs pkgs;
+            lib = nixpkgs.lib;
+            root = ./pkgs;  
+        };
+    in {
 
         # thinkpad t14
         # ---------------
         nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
-            specialArgs = { inherit self inputs; };
+            specialArgs = { inherit self inputs com; };
 
             modules = [
                 { nixpkgs.config.allowUnfree = true; }
