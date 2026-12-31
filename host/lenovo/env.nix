@@ -3,7 +3,7 @@
     environment.systemPackages = [
     # dev tools
     # ---------------
-        com.example.neovim.neovim-laptop 
+        com.example.neovim.laptop 
         com.example.ghostty
         com.example.starship
 
@@ -63,5 +63,4 @@
     services.openssh = {
         enable = true;
     };
-
 }

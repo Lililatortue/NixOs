@@ -3,7 +3,7 @@
 #
 #
 
-{ pkgs, ... }: {
+{ pkgs, com, ... }: {
 
     imports = [
         ./hardware.nix
@@ -13,7 +13,10 @@
     nix.settings.experimental-features = ["nix-command" "flakes"];  
     virtualisation.docker.enable = true;
 
-    services.traefik.enable = true;
+    services.caddy = {
+        enable = true; 
+        package = com.example.caddy;
+    };
 
     services.tailscale.enable = true;
 
@@ -44,7 +47,6 @@
             environmentFile = [ "/run/secrets/woodpecker/agent-secret.txt" ];
     
             path = with pkgs; [
-              # Needed to clone repos
               git
               git-lfs
               woodpecker-plugin-git
@@ -54,7 +56,7 @@
             ];
         };
     };
-
+    
 
     services.openbao.enable = true;
 }

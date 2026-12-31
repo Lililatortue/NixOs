@@ -1,6 +1,5 @@
-{ config, inputs, pkgs, ... }: let
-    pkgNvim = import ../../modules/neovim/module.nix {inherit inputs pkgs; };
-in {
+{pkgs, com, ... }: {
+
     environment.systemPackages = [
     # network
     # ---------------
@@ -16,10 +15,12 @@ in {
 
     # dev
     # ---------------
+        com.example.neovim.server
         pkgs.ansible
         pkgs.fd
         pkgs.tmux
-        pkgNvim.server
         pkgs.ripgrep
     ];
+
+
 }

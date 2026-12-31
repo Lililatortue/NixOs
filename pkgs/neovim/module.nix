@@ -133,7 +133,7 @@
 in { 
     # package
     # ---------------
-    neovim-laptop = inputs.wrappers.wrappers.neovim.wrap {
+    laptop = inputs.wrappers.wrappers.neovim.wrap {
         inherit pkgs;
         imports = [
             neovim-config
@@ -146,7 +146,7 @@ in {
         ];
     };
 
-    neovim-server = inputs.wrappers.wrappers.neovim.wrap {
+    server = inputs.wrappers.wrappers.neovim.wrap {
         inherit pkgs;
         imports = [
             neovim-config
